@@ -77,6 +77,15 @@ public class MatchDetailDTO { // 최근 매치 상세 정보 - 팀으로
                             .deaths(p.getDeaths())
                             .assists(p.getAssists())
                             .win(p.isWin())
+                            .teamId(p.getTeamId())
+                            .goldEarned(p.getGoldEarned())
+                            .damageDealt(p.getTotalDamageDealtToChampions())
+                            .totalDamageDealtToChampions(p.getTotalDamageDealtToChampions())
+                            .totalDamageTaken(p.getTotalDamageTaken())
+                            .wardsPlaced(p.getWardsPlaced())
+                            .wardsKilled(p.getWardsKilled())
+                            .spell1Id(p.getSummoner1Id())
+                            .spell2Id(p.getSummoner2Id())
                             .cs(cs)
                             .csPerMin(round(csPerMin,1))
                             .kdaRatio(round(kdaRatio,1))
@@ -114,6 +123,7 @@ public class MatchDetailDTO { // 최근 매치 상세 정보 - 팀으로
     public MatchDetailDTO(RiotMatchInfoDTO matchInfo, String matchId, String puuid) {
         this.matchId = matchId;
         this.gameMode = matchInfo.getGameMode();
+        this.queueType = matchInfo.getQueueId();
         this.gameEndTimestamp = Instant.ofEpochMilli(matchInfo.getGameEndTimestamp())
                 .atZone(ZoneId.systemDefault())
                 .toLocalDateTime();
