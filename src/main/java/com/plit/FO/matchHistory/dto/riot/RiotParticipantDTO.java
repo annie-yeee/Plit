@@ -31,6 +31,9 @@ public class RiotParticipantDTO { // info 안의 participants 리스트 요소 (
     private int wardsPlaced;
     private int wardsKilled;
 
+    private String riotIdGameName;
+    private String riotIdTagline;
+
     private int summoner1Id;
     private int summoner2Id;
     private List<Integer> itemIds;

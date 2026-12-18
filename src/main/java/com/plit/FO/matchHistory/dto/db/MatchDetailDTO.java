@@ -72,6 +72,8 @@ public class MatchDetailDTO { // 최근 매치 상세 정보 - 팀으로
                             .puuid(p.getPuuid() != null ? p.getPuuid() : myPuuid)
                             .summonerName(p.getSummonerName())
                             .championName(p.getChampionName())
+                            .gameName(p.getRiotIdGameName())
+                            .tagLine(p.getRiotIdTagline())
                             .teamPosition(p.getTeamPosition())
                             .kills(p.getKills())
                             .deaths(p.getDeaths())

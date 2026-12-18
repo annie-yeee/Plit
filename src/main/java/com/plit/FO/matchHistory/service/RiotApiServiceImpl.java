@@ -224,6 +224,8 @@ public class RiotApiServiceImpl implements RiotApiService{
         RiotParticipantDTO dto = new RiotParticipantDTO();
         dto.setPuuid((String) p.get("puuid"));
         dto.setSummonerName((String) p.get("summonerName"));
+        dto.setRiotIdGameName((String) p.get("riotIdGameName"));
+        dto.setRiotIdTagline((String) p.get("riotIdTagline"));
         dto.setChampionName((String) p.get("championName"));
         dto.setTier((String) p.get("tier"));
         dto.setKills(((Number) p.getOrDefault("kills", 0)).intValue());
