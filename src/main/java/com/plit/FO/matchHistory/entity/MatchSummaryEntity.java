@@ -77,7 +77,7 @@ public class MatchSummaryEntity { // 매치 요약 페이지 테이블
         int kills = me.getKills();
         int deaths = me.getDeaths();
         int assists = me.getAssists();
-        int cs = me.getTotalMinionsKilled();
+        int cs = me.getTotalMinionsKilled() + me.getNeutralMinionsKilled();
         int duration = detail.getGameDurationSeconds();
 
         // KDA 계산
