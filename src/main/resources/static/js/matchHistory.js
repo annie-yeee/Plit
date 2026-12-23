@@ -518,14 +518,6 @@ function closeMatchDetail(detailBox) {
     matchCard.classList.remove("expanded");
 }
 
-function initMatch() {
-    const puuid = document.getElementById("puuid").value;
-
-    fetch(`/match/init?puuid=${puuid}`)
-        .then(res => res.text())
-        .then(msg => alert(msg))
-        .catch(err => alert("초기화 실패: " + err));
-}
 function updateMatch() {
     const puuid = document.getElementById("puuid").value;
     const updateBtn = document.getElementById("update-btn");

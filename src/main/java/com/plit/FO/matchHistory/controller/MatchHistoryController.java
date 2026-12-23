@@ -42,7 +42,7 @@ public class MatchHistoryController {
 
         if (puuid == null) {
             model.addAttribute("message", "소환사 정보를 찾을 수 없습니다.");
-            return "fo/matchHistory/matchHistory";
+            return "fo/matchHistory/matchInit";
         }
 
         // 매치 기록도 DB 에 있는지
@@ -52,11 +52,17 @@ public class MatchHistoryController {
         if (!hasMatch) {
             model.addAttribute("initRequired", true);
             model.addAttribute("puuid", puuid);
-            return "fo/matchHistory/matchHistory";
+            return "fo/matchHistory/matchInit";
         }
 
         // 소환사 기본 정보
         SummonerSimpleDTO summoner = matchHistoryService.getAccountByRiotId(gameName, tagLine);
+
+        if (summoner == null) {
+            model.addAttribute("message", "소환사 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+            return "fo/matchHistory/matchInit";
+        }
+
         model.addAttribute("summoner", summoner);
         model.addAttribute("gameName", gameName);
         model.addAttribute("tagLine", tagLine);
@@ -188,7 +194,7 @@ public class MatchHistoryController {
     }
 
     // 초기화 호출
-    @GetMapping("/init") // 일단 get 방식으로..
+    @PostMapping("/init")
     @ResponseBody
     public ResponseEntity<String> initMatchHistory(@RequestParam String puuid) {
         try {
@@ -196,7 +202,7 @@ public class MatchHistoryController {
             return ResponseEntity.ok("전적 초기화 완료!");
         } catch (Exception e) {
             log.error("전적 초기화 실패", e);
-            return ResponseEntity.status(500).body("전적 초기화 실패: " + e.getMessage());
+            return ResponseEntity.status(500).body("전적 초기화에 실패했습니다.");
         }
     }
 

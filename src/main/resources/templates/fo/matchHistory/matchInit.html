@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <link rel="stylesheet" href="/css/common/header.css">
+    <link rel="stylesheet" href="/css/common/footer.css">
+    <link rel="stylesheet" href="/css/matchHistory.css">
+    <meta charset="UTF-8">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>플레이어 전적 페이지</title>
+</head>
+
+<body>
+
+<div th:replace="~{fo/common/header :: header}"></div>
+
+<div class="main-wrapper" style="min-height: 60vh; padding-top: 80px; text-align: center;">
+
+    <!-- 소환사를 찾지 못한 경우 -->
+    <div th:if="${message != null}">
+        <p th:text="${message}"></p>
+        <a href="/main">메인으로 돌아가기</a>
+    </div>
+
+    <!-- 저장된 전적이 없어 초기화가 필요한 경우 -->
+    <div th:if="${message == null and initRequired}">
+        <input type="hidden" id="puuid" th:value="${puuid}">
+        <p id="init-status" role="status">전적을 가져오는 중입니다. 잠시만 기다려 주세요.</p>
+        <button type="button" id="init-retry-btn" class="update-btn" style="display: none;">다시 시도</button>
+    </div>
+
+</div>
+
+<!-- 푸터 영역 -->
+<div th:replace="~{fo/common/footer :: footer}"></div>
+
+<script th:if="${message == null and initRequired}">
+    document.addEventListener('DOMContentLoaded', () => {
+        const puuid = document.getElementById('puuid').value;
+        const statusText = document.getElementById('init-status');
+        const retryBtn = document.getElementById('init-retry-btn');
+        const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+        const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+        const requestedKey = `matchInitRequested:${puuid}`;
+
+        function showRetry(text) {
+            statusText.textContent = text;
+            retryBtn.style.display = 'inline-block';
+        }
+
+        async function requestInit() {
+            statusText.textContent = '전적을 가져오는 중입니다. 잠시만 기다려 주세요.';
+            retryBtn.style.display = 'none';
+
+            try {
+                const res = await fetch(`/match/init?puuid=${encodeURIComponent(puuid)}`, {
+                    method: 'POST',
+                    headers: { [csrfHeader]: csrfToken }
+                });
+
+                if (res.ok) {
+                    location.reload();
+                    return;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+
+            showRetry('전적을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        }
+
+        retryBtn.addEventListener('click', requestInit);
+
+        // 자동 호출은 puuid당 한 번만 (새로고침 후에도 전적이 없을 때 무한 반복 방지)
+        if (sessionStorage.getItem(requestedKey)) {
+            showRetry('표시할 전적을 찾지 못했습니다.');
+        } else {
+            sessionStorage.setItem(requestedKey, 'true');
+            requestInit();
+        }
+    });
+</script>
+
+</body>
+</html>
