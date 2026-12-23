@@ -132,9 +132,11 @@ public class RiotApiServiceImpl implements RiotApiService{
     @Override
     public String requestPuuidFromRiot(String gameName, String tagLine) {
         try {
-            URI uri = new URI("https", "asia.api.riotgames.com",
-                    "/riot/account/v1/accounts/by-riot-id/" + gameName.trim() + "/" + tagLine.trim(),
-                    null);
+            String encodedGameName = UriUtils.encodePathSegment(gameName.trim(), StandardCharsets.UTF_8);
+            String encodedTagLine = UriUtils.encodePathSegment(tagLine.trim(), StandardCharsets.UTF_8);
+
+            URI uri = URI.create("https://asia.api.riotgames.com/riot/account/v1/accounts/by-riot-id/"
+                    + encodedGameName + "/" + encodedTagLine);
 
             HttpHeaders headers = new HttpHeaders();
             headers.set("X-Riot-Token", riotApiKey);
